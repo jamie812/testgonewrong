@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TA Leader at Xcede — Interview Pack</title>
+
+<!-- 
+  VIBE-CODING NOTE FOR JAMIE:
+  Single-file HTML build. All CSS in <style>, all JS in <script>.
+  Easy to host on Vercel/Netlify/GitHub Pages — just drop this file in.
+  To edit content, use Ctrl+F to find section headings (e.g. "SECTION: ROLE").
+-->
+
+<!-- Fonts: Fraunces (display serif) + Inter Tight (body). 
+     Fraunces gives us editorial weight without feeling stuffy. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,800&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================
+   DESIGN TOKENS — change these to re-skin
+   Xcede brand: deep navy, clean type, bold caps
+   ============================================ */
+:root {
+  --bg: #0A0E1A;            /* near-black navy */
+  --bg-elevated: #111727;   /* cards, elevated surfaces */
+  --bg-line: #1C2337;       /* borders, dividers */
+  --ink: #F4F2ED;           /* warm off-white */
+  --ink-dim: #9AA3B8;       /* secondary text */
+  --ink-faint: #5C6378;     /* captions, meta */
+  --accent: #D4FF3F;        /* electric lime — the hook colour */
+  --accent-soft: #E8FF8C;
+  --warn: #FF7A45;
+  
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "Inter Tight", -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  --radius: 2px;            /* sharp corners, not rounded */
+  --max-width: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* ============================================
+   RESET + BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+/* Subtle grain overlay for texture — keeps it from feeling flat */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============================================
+   NAV — sticky, minimal
+   ============================================ */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  padding: 1.25rem var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 14, 26, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+nav.scrolled { border-bottom-color: var(--bg-line); }
+
+.brand {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.brand-mark {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  display: grid; place-items: center;
+  font-weight: 800;
+  color: var(--bg);
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+.nav-links a { transition: color 0.2s ease; }
+.nav-links a:hover { color: var(--accent); }
+@media (max-width: 768px) { .nav-links { display: none; } }
+
+/* ============================================
+   SECTION: HERO
+   ============================================ */
+.hero {
+  min-height: 100vh;
+  padding: calc(var(--gutter) + 5rem) var(--gutter) var(--gutter);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.hero-meta .dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.hero h1 .emph {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent);
+}
+.hero h1 .break { display: block; }
+
+.hero-sub {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  color: var(--ink-dim);
+  max-width: 620px;
+  line-height: 1.5;
+  margin-bottom: 3rem;
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
+}
+
+.hero-cta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+}
+.scroll-cue {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.scroll-cue:hover { color: var(--accent); }
+.scroll-cue .line {
+  width: 48px; height: 1px;
+  background: currentColor;
+  position: relative;
+  overflow: hidden;
+}
+.scroll-cue .line::after {
+  content: "";
+  position: absolute;
+  left: -100%;
+  width: 100%; height: 100%;
+  background: var(--accent);
+  animation: slide 2.4s ease-in-out infinite;
+}
+@keyframes slide {
+  0% { left: -100%; }
+  50% { left: 100%; }
+  100% { left: 100%; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Hero decorative grid */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(var(--bg-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--bg-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+  opacity: 0.15;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+}
+
+/* ============================================
+   GENERIC SECTION WRAPPER
+   ============================================ */
+section.block {
+  padding: 7rem var(--gutter);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  position: relative;
+}
+section.block + section.block { border-top: 1px solid var(--bg-line); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+.eyebrow .num {
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 5vw, 4rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 2.5rem;
+  max-width: 900px;
+}
+.section-title em { font-style: italic; color: var(--accent); font-weight: 400; }
+
+.lede {
+  font-size: clamp(1.1rem, 1.4vw, 1.25rem);
+  color: var(--ink-dim);
+  max-width: 680px;
+  line-height: 1.55;
+  margin-bottom: 3rem;
+}
+
+/* ============================================
+   SECTION: ABOUT XCEDE
+   ============================================ */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2px;
+  background: var(--bg-line);
+  border: 1px solid var(--bg-line);
+  margin-bottom: 4rem;
+}
+.stat {
+  background: var(--bg);
+  padding: 2.5rem 2rem;
+  transition: background 0.3s ease;
+}
+.stat:hover { background: var(--bg-elevated); }
+.stat-num {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.05em;
+}
+
+.specialisms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background: var(--bg-line);
+  border: 1px solid var(--bg-line);
+}
+.specialism {
+  background: var(--bg);
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+.specialism:hover { background: var(--accent); color: var(--bg); }
+.specialism .s-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  transition: color 0.3s ease;
+}
+.specialism:hover .s-num { color: var(--bg); opacity: 0.6; }
+.specialism .s-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ============================================
+   SECTION: THE ROLE
+   ============================================ */
+.role-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+@media (max-width: 900px) { .role-grid { grid-template-columns: 1fr; gap: 2.5rem; } }
+
+.role-col h3 {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bg-line);
+}
+.role-col ul { list-style: none; display: flex; flex-direction: column; gap: 1.25rem; }
+.role-col li {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.role-col li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px; height: 6px;
+  margin-top: 0.6rem;
+  background: var(--accent);
+  transform: rotate(45deg);
+}
+
+.package {
+  margin-top: 4rem;
+  padding: 2.5rem;
+  border: 1px solid var(--bg-line);
+  background: var(--bg-elevated);
+}
+.package h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem 2rem;
+}
+.package-item .k {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+  margin-bottom: 0.3rem;
+}
+.package-item .v {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* ============================================
+   SECTION: PROCESS (boarding pass)
+   VIBE-CODING NOTE: The "ticket" look comes from two things:
+   1. Light cream fill (--ink) on dark bg — inverted from the rest of the page
+   2. The accent border on the header pins it as the "ticket holder"
+   ============================================ */
+.ticket-header {
+  margin-top: 3rem;
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 6px;
+  padding: 1.5rem 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  border: 1px solid var(--accent);
+  margin-bottom: 4px;
+}
+.ticket-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.4rem;
+}
+.ticket-route {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+  line-height: 1.1;
+  color: var(--bg);
+  letter-spacing: -0.01em;
+}
+.ticket-arrow {
+  color: var(--accent);
+  margin: 0 0.4rem;
+  display: inline-block;
+}
+.ticket-header-right { text-align: right; }
+.ticket-duration {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.25rem;
+  color: var(--bg);
+}
+
+/* The four stage cards — 4-column grid, dotted separator evokes a tear-off stub */
+.ticket-stages {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+@media (max-width: 800px) {
+  .ticket-stages { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .ticket-stages { grid-template-columns: 1fr; }
+}
+
+.ticket-stage {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 1.5rem 1.25rem;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transition: transform 0.3s ease, background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.ticket-stage:hover {
+  transform: translateY(-4px);
+}
+/* Active stage uses the accent as fill — signals "you are here" */
+.ticket-stage.is-active {
+  background: var(--accent);
+}
+.ticket-stage-num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: var(--ink-faint);
+  opacity: 0.8;
+}
+.ticket-stage.is-active .ticket-stage-num {
+  color: var(--bg);
+  opacity: 0.5;
+}
+.ticket-stage-name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--bg);
+  margin-top: 0.25rem;
+}
+.ticket-stage-meta {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.5rem;
+}
+.ticket-stage.is-active .ticket-stage-meta {
+  color: var(--bg);
+  opacity: 0.65;
+}
+.ticket-stage-desc {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #3a3f4e;
+}
+.ticket-stage.is-active .ticket-stage-desc {
+  color: var(--bg);
+  opacity: 0.85;
+}
+
+/* ============================================
+   SECTION: PEOPLE (placeholder cards)
+   ============================================ */
+.people-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+.person {
+  background: var(--bg-elevated);
+  border: 1px solid var(--bg-line);
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+.person:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.person-avatar {
+  width: 60px; height: 60px;
+  background: var(--bg-line);
+  display: grid; place-items: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--accent);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--bg-line);
+}
+.person h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin-bottom: 0.25rem;
+}
+.person .title {
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+  margin-bottom: 1rem;
+}
+.person .bio {
+  font-size: 0.9rem;
+  color: var(--ink-dim);
+  line-height: 1.55;
+}
+
+/* ============================================
+   SECTION: FAQ
+   ============================================ */
+.faq { margin-top: 3rem; }
+.faq-item {
+  border-top: 1px solid var(--bg-line);
+  padding: 1.5rem 0;
+  cursor: pointer;
+}
+.faq-item:last-child { border-bottom: 1px solid var(--bg-line); }
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+.faq-toggle {
+  width: 24px; height: 24px;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.3s ease;
+}
+.faq-toggle::before, .faq-toggle::after {
+  content: "";
+  position: absolute;
+  background: var(--accent);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.faq-toggle::before { width: 16px; height: 1px; }
+.faq-toggle::after { width: 1px; height: 16px; transition: transform 0.3s ease; }
+.faq-item.open .faq-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  color: var(--ink-dim);
+  transition: max-height 0.4s ease, padding-top 0.4s ease;
+  line-height: 1.6;
+}
+.faq-item.open .faq-a {
+  max-height: 400px;
+  padding-top: 1rem;
+}
+
+/* ============================================
+   SECTION: CTA / NEXT STEPS
+   ============================================ */
+.final {
+  padding: 8rem var(--gutter);
+  text-align: center;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--bg-line);
+  position: relative;
+  overflow: hidden;
+}
+.final::before {
+  content: "XCEDE";
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(10rem, 25vw, 22rem);
+  color: var(--bg-line);
+  opacity: 0.4;
+  z-index: 0;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+}
+.final > * { position: relative; z-index: 1; }
+.final .section-title { margin: 0 auto 1.5rem; }
+.final .lede { margin: 0 auto 3rem; }
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2rem;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+}
+.cta-btn:hover {
+  background: var(--accent-soft);
+  transform: translate(2px, -2px);
+  box-shadow: -4px 4px 0 var(--ink);
+}
+.cta-btn .arrow {
+  transition: transform 0.3s ease;
+}
+.cta-btn:hover .arrow { transform: translateX(4px); }
+
+/* ============================================
+   FOOTER
+   ============================================ */
+footer {
+  padding: 2.5rem var(--gutter);
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--bg-line);
+}
+footer a { color: var(--ink-dim); }
+footer a:hover { color: var(--accent); }
+
+/* Scroll reveal — lightweight IntersectionObserver handled in JS */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Selection colour — small detail, big vibe */
+::selection { background: var(--accent); color: var(--bg); }
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAV
+     ============================================ -->
+<nav id="nav">
+  <a href="#top" class="brand">
+    <span class="brand-mark">X</span>
+    <span>XCEDE</span>
+  </a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#role">The Role</a>
+    <a href="#process">Process</a>
+    <a href="#team">Team</a>
+    <a href="#next">Next Steps</a>
+  </div>
+</nav>
+
+<!-- ============================================
+     SECTION: HERO
+     The first thing they see in a cold outreach. 
+     Must feel confident, calm, and give a reason to read on.
+     ============================================ -->
+<header class="hero" id="top">
+  <div class="hero-grid"></div>
+  
+  <div class="hero-meta">
+    <span class="dot"></span>
+    <span>Interview Pack</span>
+    <span>/</span>
+    <span>Private &amp; Confidential</span>
+  </div>
+  
+  <h1>
+    Lead the team<span class="break"></span>
+    that <em>builds</em> the teams<span class="break"></span>
+    behind the tech.
+  </h1>
+  
+  <p class="hero-sub">
+    We're hiring a <strong style="color: var(--ink); font-weight: 600;">TA Leader</strong> to shape how Xcede attracts, 
+    assesses and grows the people behind a recruitment business that's 
+    been placing top technology talent globally since 2003.
+  </p>
+  
+  <div class="hero-cta">
+    <a href="#about" class="scroll-cue">
+      <span class="line"></span>
+      <span>Start reading</span>
+    </a>
+  </div>
+</header>
+
+<!-- ============================================
+     SECTION: ABOUT XCEDE
+     ============================================ -->
+<section class="block" id="about">
+  <div class="eyebrow">
+    <span class="num">01 /</span>
+    <span>Who we are</span>
+  </div>
+  <h2 class="section-title">
+    A specialist recruitment firm built on <em>substance</em>, not spin.
+  </h2>
+  <p class="lede">
+    Founded in 2003, Xcede connects high-growth and global businesses with 
+    the technology professionals who move them forward. We've held Feefo's 
+    Platinum Trusted Service status for five years running &mdash; and we 
+    think that says more than any marketing line.
+  </p>
+
+  <div class="stats-grid reveal">
+    <div class="stat">
+      <div class="stat-num">22</div>
+      <div class="stat-label">Years in tech recruitment</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Consecutive years of Feefo Platinum</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6</div>
+      <div class="stat-label">Specialist verticals</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">Global</div>
+      <div class="stat-label">Reach, London HQ</div>
+    </div>
+  </div>
+
+  <h3 style="font-family: var(--font-body); font-weight: 500; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-dim); margin-bottom: 1.5rem;">Our specialisms</h3>
+  
+  <div class="specialisms reveal">
+    <div class="specialism"><span class="s-num">01</span><span class="s-name">Data</span></div>
+    <div class="specialism"><span class="s-num">02</span><span class="s-name">AI &amp; ML</span></div>
+    <div class="specialism"><span class="s-num">03</span><span class="s-name">Product</span></div>
+    <div class="specialism"><span class="s-num">04</span><span class="s-name">Software</span></div>
+    <div class="specialism"><span class="s-num">05</span><span class="s-name">Cloud</span></div>
+    <div class="specialism"><span class="s-num">06</span><span class="s-name">Cyber</span></div>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION: THE ROLE
+     ============================================ -->
+<section class="block" id="role">
+  <div class="eyebrow">
+    <span class="num">02 /</span>
+    <span>The opportunity</span>
+  </div>
+  <h2 class="section-title">
+    Own internal talent at Xcede, <em>end-to-end</em>.
+  </h2>
+  <p class="lede">
+    This is a leadership role for a senior TA operator who wants the 
+    remit to build something, not just maintain a process. You'll partner 
+    directly with our senior leadership team to define how we attract, 
+    hire and develop the consultants who power Xcede's growth.
+  </p>
+
+  <div class="role-grid reveal">
+    <div class="role-col">
+      <h3>What you'll own</h3>
+      <ul>
+        <li>Lead the end-to-end internal hiring function across our London HQ and global offices.</li>
+        <li>Design and scale a repeatable, data-led attraction and assessment model.</li>
+        <li>Partner with leadership on workforce planning, comp benchmarking and growth hiring.</li>
+        <li>Elevate the candidate experience &mdash; because we sell it to clients, we should live it.</li>
+        <li>Coach and mentor hiring managers through interview training and structured decision-making.</li>
+      </ul>
+    </div>
+    <div class="role-col">
+      <h3>What you'll bring</h3>
+      <ul>
+        <li>Proven track record leading internal TA at a recruitment firm, agency or high-growth tech business.</li>
+        <li>Comfort building from scratch &mdash; process, tooling, employer brand, the lot.</li>
+        <li>Sharp judgement on people and a genuine interest in developing commercial talent.</li>
+        <li>Fluent in the mechanics: ATS hygiene, funnel metrics, sourcing strategy, DEI in practice.</li>
+        <li>The softer stuff &mdash; influence without authority, honest feedback, no ego.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="package">
+    <h3>The headline package</h3>
+    <div class="package-grid">
+      <div class="package-item">
+        <div class="k">Location</div>
+        <div class="v">London, hybrid</div>
+      </div>
+      <div class="package-item">
+        <div class="k">Seniority</div>
+        <div class="v">Head of / Director level</div>
+      </div>
+      <div class="package-item">
+        <div class="k">Reports to</div>
+        <div class="v">Managing Director</div>
+      </div>
+      <div class="package-item">
+        <div class="k">Package</div>
+        <div class="v">Competitive + bonus</div>
+      </div>
+      <div class="package-item">
+        <div class="k">Start date</div>
+        <div class="v">Flexible</div>
+      </div>
+      <div class="package-item">
+        <div class="k">Team</div>
+        <div class="v">Global, collaborative</div>
+      </div>
+    </div>
+    <p style="font-size: 0.8rem; color: var(--ink-faint); margin-top: 1.5rem; font-style: italic;">
+      * Full details shared at the first conversation &mdash; we'd rather talk about fit first.
+    </p>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION: PROCESS — Boarding pass design
+     Single ticket header + 4 stage cards below.
+     The active/highlighted stage is #1 (Intro call) since
+     this is sent at outreach stage — that's where they are.
+     ============================================ -->
+<section class="block" id="process">
+  <div class="eyebrow">
+    <span class="num">03 /</span>
+    <span>What to expect</span>
+  </div>
+  <h2 class="section-title">
+    Your <em>itinerary</em>, start to finish.
+  </h2>
+  <p class="lede">
+    Four stages, roughly three weeks end-to-end. Clear expectations at each 
+    stop, written feedback whatever the outcome, no ghosting. We practise 
+    what we sell to clients.
+  </p>
+
+  <!-- Ticket header -->
+  <div class="ticket-header reveal">
+    <div class="ticket-header-left">
+      <div class="ticket-label">Xcede &middot; Interview Itinerary</div>
+      <div class="ticket-route">TA Leader <span class="ticket-arrow">&rarr;</span> Xcede HQ</div>
+    </div>
+    <div class="ticket-header-right">
+      <div class="ticket-label">Est. journey</div>
+      <div class="ticket-duration">~3 weeks</div>
+    </div>
+  </div>
+
+  <!-- Four boarding-pass style stage cards -->
+  <div class="ticket-stages reveal">
+    <div class="ticket-stage is-active">
+      <div class="ticket-stage-num">01</div>
+      <div class="ticket-stage-name">Intro call</div>
+      <div class="ticket-stage-meta">30 min &middot; Virtual</div>
+      <div class="ticket-stage-desc">A conversation, not a screen. We share context on the role and business, you ask anything.</div>
+    </div>
+    <div class="ticket-stage">
+      <div class="ticket-stage-num">02</div>
+      <div class="ticket-stage-name">Deep dive</div>
+      <div class="ticket-stage-meta">60 min &middot; Virtual</div>
+      <div class="ticket-stage-desc">Structured interview with the hiring manager on your experience and how you approach building TA from scratch.</div>
+    </div>
+    <div class="ticket-stage">
+      <div class="ticket-stage-num">03</div>
+      <div class="ticket-stage-name">Strategy session</div>
+      <div class="ticket-stage-meta">90 min &middot; London HQ</div>
+      <div class="ticket-stage-desc">Working session on your first 90 days. Real context shared beforehand so it's an exchange, not a test.</div>
+    </div>
+    <div class="ticket-stage">
+      <div class="ticket-stage-num">04</div>
+      <div class="ticket-stage-name">Final</div>
+      <div class="ticket-stage-meta">45 min &middot; In-person</div>
+      <div class="ticket-stage-desc">Conversation with our MD. Alignment on vision and mutual expectations, not another round of assessment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION: PEOPLE — placeholder cards
+     VIBE-CODING NOTE: swap these out for real photos/names 
+     before sending. Or delete the section entirely.
+     ============================================ -->
+<section class="block" id="team">
+  <div class="eyebrow">
+    <span class="num">04 /</span>
+    <span>Who you'll meet</span>
+  </div>
+  <h2 class="section-title">
+    The people on the <em>other side</em> of the table.
+  </h2>
+  <p class="lede">
+    A short introduction to the people you'll speak to through the process. 
+    We believe knowing who you're meeting makes the conversation better for everyone.
+  </p>
+
+  <div class="people-grid reveal">
+    <div class="person">
+      <div class="person-avatar">MD</div>
+      <h4>[Hiring Manager Name]</h4>
+      <div class="title">Managing Director</div>
+      <p class="bio">[Short bio &mdash; e.g. career path, what they care about, what they're looking for in this hire.]</p>
+    </div>
+    <div class="person">
+      <div class="person-avatar">SL</div>
+      <h4>[Senior Leader Name]</h4>
+      <div class="title">Director of Operations</div>
+      <p class="bio">[Short bio &mdash; the operational partner for the TA function, what working together looks like.]</p>
+    </div>
+    <div class="person">
+      <div class="person-avatar">HL</div>
+      <h4>[Head Name]</h4>
+      <div class="title">Head of [Specialism]</div>
+      <p class="bio">[Short bio &mdash; a peer on the leadership team, example of the kind of stakeholder you'll partner with.]</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION: FAQ
+     ============================================ -->
+<section class="block">
+  <div class="eyebrow">
+    <span class="num">05 /</span>
+    <span>Questions, answered</span>
+  </div>
+  <h2 class="section-title">
+    Things people <em>usually</em> want to know.
+  </h2>
+
+  <div class="faq reveal">
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>How flexible is the hybrid arrangement?</span>
+        <div class="faq-toggle"></div>
+      </div>
+      <div class="faq-a">
+        We expect office presence two to three days a week at our London HQ to build rapport with hiring managers and the wider team. Beyond that, we trust people to work where they do their best work.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Is this a newly created role or a backfill?</span>
+        <div class="faq-toggle"></div>
+      </div>
+      <div class="faq-a">
+        Newly created. We've grown to a point where internal TA deserves dedicated leadership rather than being distributed across the business.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Will I have a team, or am I building one?</span>
+        <div class="faq-toggle"></div>
+      </div>
+      <div class="faq-a">
+        You'll inherit a small internal hiring resource and have the mandate to shape the team from there. Part of the first 90 days is defining what the function needs to look like.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>What does success look like in year one?</span>
+        <div class="faq-toggle"></div>
+      </div>
+      <div class="faq-a">
+        Meaningful reduction in agency spend, measurable improvement in quality of hire and time to productivity, and a hiring experience our people are proud to put their name to. We'll agree the specifics together.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>How quickly are you looking to hire?</span>
+        <div class="faq-toggle"></div>
+      </div>
+      <div class="faq-a">
+        The process typically runs three to four weeks end to end. We'd rather take a week longer and find the right person than rush.
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">
+        <span>Can I share this pack with anyone?</span>
+        <div class="faq-toggle"></div>
+      </div>
+      <div class="faq-a">
+        It's shared in confidence for your consideration. If there's someone you'd like to loop in (a partner, a mentor), absolutely &mdash; but please don't post it publicly while the search is live.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SECTION: CTA / NEXT STEPS
+     ============================================ -->
+<section class="final" id="next">
+  <div class="eyebrow">
+    <span class="num">06 /</span>
+    <span>Next steps</span>
+  </div>
+  <h2 class="section-title">
+    If this sounds like the <em>right kind of problem</em>, let's talk.
+  </h2>
+  <p class="lede">
+    A 30-minute intro call is the only commitment. No CV required 
+    for the first conversation &mdash; we'd rather start by understanding 
+    what you'd want from your next move.
+  </p>
+  <a href="mailto:[YOUR-EMAIL]?subject=TA Leader role at Xcede" class="cta-btn">
+    Book an intro call <span class="arrow">&rarr;</span>
+  </a>
+  <p style="font-size: 0.85rem; color: var(--ink-faint); margin-top: 2rem;">
+    Or reply directly to my email / LinkedIn message.
+  </p>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer>
+  <p>
+    &copy; 2026 Xcede Ltd &middot; 
+    <a href="https://www.xcede.com" target="_blank" rel="noopener">xcede.com</a> &middot; 
+    24 Eversholt St, London, NW1 1AD
+  </p>
+  <p style="margin-top: 0.5rem; opacity: 0.6;">
+    Shared in confidence. Please do not distribute.
+  </p>
+</footer>
+
+<script>
+// ============================================
+// NAV — add border on scroll
+// ============================================
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// ============================================
+// FAQ accordion
+// ============================================
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.addEventListener('click', () => {
+    item.classList.toggle('open');
+  });
+});
+
+// ============================================
+// Scroll-triggered reveals — lightweight IntersectionObserver
+// VIBE-CODING NOTE: This is a really common pattern worth knowing.
+// It's more performant than listening to scroll events.
+// ============================================
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
